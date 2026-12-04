@@ -1,7 +1,7 @@
 # Russian translations for MyConnector package.
-# Copyright (C) 2014-2026 THE MYCONNECTOR'S COPYRIGHT HOLDER
+# Copyright (C) 2014-2027 THE MYCONNECTOR'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the MyConnector package.
-# Evgeniy Korneechev <ek@myconnector.ru>, 2026.
+# Evgeniy Korneechev <ek@myconnector.ru>, 2027.
 #
 msgid ""
 msgstr ""
