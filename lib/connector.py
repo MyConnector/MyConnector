@@ -87,7 +87,10 @@ class XFreeRdp:
                 if args.get( "fullscreen", "True"   ) == "True":
                     if freerdpCheckFloatbar(): command += " /f /floatbar:sticky:off,show:always"
                     else: command += " /f"
-                if args.get( "clipboard" , "True"   ) == "True": command += " +clipboard"
+                if args.get( "clipboard" , "True"   ) == "True":
+                    command += " +clipboard"
+                else:
+                    command += " -clipboard"
                 if args.get( "resolution" , ""                ): command += " /size:%s" % args[ "resolution" ]
                 if args.get( "color" , ""                     ): command += " /bpp:%s" % args[ "color" ]
                 if args.get( "folder" , ""                    ): command += " /drive:SharedFolder,'%s'" % args[ "folder" ]
