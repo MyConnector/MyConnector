@@ -34,7 +34,7 @@ Requires: libayatana-appindicator3-gir
 Provides:  connector = %EVR
 Obsoletes: connector
 
-BuildArch: noarch
+ExcludeArch: armh
 
 %description
 This is an aggregator program to connect to various servers
