@@ -2006,7 +2006,7 @@ class Gui(Gtk.Application):
             with open( RECENTFILE ) as recent_file:
                 recent_connections = recent_file.readlines()
         else:
-            empty = Gtk.MenuItem( " " )
+            empty = Gtk.MenuItem( _("No items found") )
             empty.set_sensitive( False )
             self.recent_menu.append( empty )
             return( 1 )
