@@ -309,6 +309,9 @@ msgstr "Домен"
 msgid "Done, the changes will take effect after the restart..."
 msgstr "Выполнено, изменения вступят в силу после перезапуска..."
 
+msgid "Don't forget to fix them yourself in other places!"
+msgstr "В других местах не забудьте поправить сами!"
+
 msgid "Downloads"
 msgstr "Загрузки"
 
@@ -927,6 +930,9 @@ msgstr "Программа запущена в режиме отладки."
 
 msgid "The same connection name is already in use!"
 msgstr "Указанное имя подключения уже используется!"
+
+msgid "The shortcuts (if any) on the desktop and in the startup folder were also fixed."
+msgstr "Также были исправлены ярлыки (при их наличии) на рабочем столе и в папке автозапуска."
 
 msgid "The standalone mode (run MyConnector)"
 msgstr "Запуск программы MyConnector"

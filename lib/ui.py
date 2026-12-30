@@ -27,6 +27,7 @@ from gi.repository import ( Gtk,
 from myconnector.connector import *
 from myconnector.config import *
 from myconnector.config import _
+from myconnector.dialogs import Error
 
 settings = Gtk.Settings.get_default()
 if settings:
@@ -1973,9 +1974,12 @@ class Gui(Gtk.Application):
             self.RDP_nla.set_sensitive( True )
 
     def errorDialog( self, text ):
-        from myconnector.dialogs import Error
         err = Error( text )
         err.run()
+
+    def infoDialog( self, text ):
+        info = Error( text, True )
+        info.run()
 
     def onRecentFile( self, item ):
         """Opening a recent file (for connect) from menu"""
@@ -2044,6 +2048,7 @@ class Gui(Gtk.Application):
         elif new_name and ( new_name != old_name ):
             fileMyc = "%s/%s" % ( WORKFOLDER, table[ index ][ 4 ] )
             Popen( ["sed", "-i", "s/^name.*/name = %s/g" % new_name, fileMyc ] )
+            self.updateShortcuts( old_name, new_name )
             self.filterConnections.set_value( base_model_iter, 0, new_name )
             info = _("The connection was renamed")
             options.log.info( "%s (%s -> %s)", info , old_name, new_name )
@@ -2056,6 +2061,17 @@ class Gui(Gtk.Application):
     def onWikiOffline(self, *args):
         """Open local documentation"""
         Popen( [ "xdg-open", LOCALDOCS ] )
+
+    def updateShortcuts( self, old_name, new_name ):
+        """Update Autostart and Desktop Shortcuts if exist after rename connections"""
+        autostart_path = "%s/.config/autostart" % ( HOMEFOLDER )
+        sed_expr = f's|myconnector -c "{old_name}"|myconnector -c "{new_name}"|g'
+        cmd = [ "find", "%s" % os.path.expandvars(DESKFOLDER.strip('"')), autostart_path,
+                "-type", "f", "-name", "*.desktop",
+                "-exec", "sed", "-i", sed_expr, "{}", ";" ]
+        Popen( cmd )
+        self.infoDialog( "   %s   \n   %s   " % ( _("The shortcuts (if any) on the desktop and in the startup folder were also fixed."),
+                         _("Don't forget to fix them yourself in other places!") ) )
 
 def connect( name ):
     """Start connection by name"""
