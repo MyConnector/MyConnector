@@ -463,6 +463,7 @@ class Gui(Gtk.Application):
             self.treeview.set_headers_visible( False )
         self.oldserver   = ""
         self.oldusername = ""
+        self.old_name = ""
         self.copyconnect = False
 
     def initGroups( self ):
@@ -726,6 +727,7 @@ class Gui(Gtk.Application):
             name = changeProgram( protocol, parameters.get( "program", "" ) )
             self.oldserver = server
             self.oldusername = entry_server.username
+            self.old_name = nameConnect
         else: #иначе (новое подключение), пытаемся загрузить дефолтные настройки
             name = changeProgram( protocol )
             try: parameters = CONFIGS[ name ]
@@ -1518,6 +1520,8 @@ class Gui(Gtk.Application):
                 fileName = self.saveFileCtor( namesave, protocol, server )
             else:
                 fileName = self.resaveFileCtor( namesave, protocol, server )
+                if namesave != self.old_name:
+                    self.updateShortcuts( self.old_name, namesave )
             options.saveInFile( fileName, parameters )
             self.setSavesToListstore()
             self.pref_window.destroy()
