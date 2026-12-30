@@ -1735,7 +1735,7 @@ class Gui(Gtk.Application):
             mycfile = "%s/%s" % ( WORKFOLDER, fileMyc )
             if os.path.isfile( mycfile ):
                 os.remove( mycfile )
-            autostart_shortcut = "%s/.config/autostart/%s.desktop" % ( HOMEFOLDER, name )
+            autostart_shortcut = "%s/%s.desktop" % ( AUTOSTARTFOLDER, name )
             if os.path.isfile( autostart_shortcut ):
                 os.remove( autostart_shortcut )
             self.setSavesToListstore()
@@ -1821,9 +1821,9 @@ class Gui(Gtk.Application):
             new_state = not state
             parameters[ "autostart" ] = str( new_state )
             options.saveInFile( fileMyc, parameters )
-            shortcut = "%s/.config/autostart/%s.desktop" % ( HOMEFOLDER, name )
+            shortcut = "%s/%s.desktop" % ( AUTOSTARTFOLDER, name )
             if new_state:
-                os.makedirs( "%s/.config/autostart" % HOMEFOLDER, exist_ok = True )
+                os.makedirs( AUTOSTARTFOLDER, exist_ok = True )
                 self.createDesktopFile( shortcut, name, name )
             else:
                 if os.path.isfile( shortcut ):
@@ -2068,9 +2068,8 @@ class Gui(Gtk.Application):
 
     def updateShortcuts( self, old_name, new_name ):
         """Update Autostart and Desktop Shortcuts if exist after rename connections"""
-        autostart_path = "%s/.config/autostart" % ( HOMEFOLDER )
         sed_expr = f's|myconnector -c "{old_name}"|myconnector -c "{new_name}"|g'
-        cmd = [ "find", "%s" % os.path.expandvars(DESKFOLDER.strip('"')), autostart_path,
+        cmd = [ "find", "%s" % os.path.expandvars(DESKFOLDER.strip('"')), AUTOSTARTFOLDER,
                 "-type", "f", "-name", "*.desktop",
                 "-exec", "sed", "-i", sed_expr, "{}", ";" ]
         Popen( cmd )

@@ -65,6 +65,7 @@ def check_option( attr ):
 ROOT = True if os.getuid() == 0 else False
 HOMEFOLDER = os.getenv( "HOME" )
 USERFOLDER = "%s/.%s" % ( HOMEFOLDER, APP )
+AUTOSTARTFOLDER = "%s/.config/autostart" % HOMEFOLDER
 
 if ROOT or check_global( "system_folder" ):
     WORKFOLDER = "/etc/%s" % APP
