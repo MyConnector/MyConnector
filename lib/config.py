@@ -26,6 +26,7 @@ from subprocess import ( check_output,
 from configparser import ( ConfigParser,
                            ParsingError )
 from pathlib import Path
+from threading import Thread
 
 from sys import version_info
 if version_info.minor >= 7:
@@ -41,6 +42,11 @@ APP         = "myconnector"
 VERSION     = "2.6.3"
 
 _global_conf_file = "/etc/%s/%s.conf" % ( APP, APP )
+
+def run_background( args ):
+    """Run command in background without blocking and zombie processes"""
+    process = Popen( args )
+    Thread( target = process.wait, daemon = True ).start()
 
 def check_global( attr ):
     """Checking global settings"""

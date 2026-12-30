@@ -175,6 +175,9 @@ msgstr "Конфигурационный файл не существует ил
 msgid "Config error"
 msgstr "Ошибка в конфигурационном файле"
 
+msgid "could not be created!"
+msgstr "не удалось создать!"
+
 msgid "Confirm clearing the autofill data"
 msgstr "Подтвердите очистку данных автозаполнения"
 

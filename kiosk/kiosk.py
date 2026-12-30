@@ -175,14 +175,30 @@ def config_init( write ):
         with open( _kiosk_conf, 'w' ) as configfile:
             _config.write( configfile )
 
+def add_user( user ):
+    """Create user with home directory"""
+    for adduser in ( "/usr/sbin/adduser", "/usr/sbin/useradd", "/usr/bin/adduser", "/usr/bin/useradd" ):
+        if os.access( adduser, os.X_OK ):
+            return call( [ adduser, "-m", user ] )
+    return call( [ "adduser", "-m", user ] )
+
 def check_user( user ):
     """User existence check"""
     try:
         pwd.getpwnam( user )
+        return True
     except KeyError:
-        os.system( "xterm -e 'adduser -m %s'" % user )
-        info = Error( "%s \"%s\" %s" % ( _("User"), user, _("was created without password! Set, if need.") ), True )
-        info.run()
+        pass
+    add_user( user )
+    try:
+        pwd.getpwnam( user )
+    except KeyError:
+        err = Error( "%s \"%s\": %s" % ( _("User"), user, _("could not be created!") ) )
+        err.run()
+        return False
+    info = Error( "%s \"%s\" %s" % ( _("User"), user, _("was created without password! Set, if need.") ), True )
+    info.run()
+    return True
 
 def myc_save( user, _input, output ):
     """Save file for mode = 2"""
@@ -258,9 +274,10 @@ class Kiosk(Gtk.Window):
             return 1
         if user == "": user = "kiosk"
         self.config['kiosk']['user'] = user
-        disable_kiosk()
         if not self.changeKioskOff.get_active():
-            check_user( user )
+            if not check_user( user ):
+                return 1
+        disable_kiosk()
         if self.changeKioskAll.get_active():
             mode = "1"
             self.enable_kiosk()
@@ -351,7 +368,9 @@ def check_user_from_cli( user ):
         try:
             pwd.getpwnam( user )
         except KeyError:
-            os.system( "adduser -m %s" %  user )
+            if add_user( user ) != 0:
+                print( "%s \"%s\": %s" % ( _("User"), user, _("could not be created!") ) )
+                return None
             print( "%s \"%s\" %s" % ( _("User"), user, _("was created without password! Set, if need.") ) )
         return user
     else:
@@ -365,7 +384,9 @@ def enable_from_cli():
        login: kiosk
        autologin: enabled"""
     username = "kiosk"
-    check_user_from_cli( username )
+    if not check_user_from_cli( username ):
+        kiosk_disabled()
+        exit( 1 )
     autologin_enable( username )
     _config[ "kiosk" ][ "mode" ] = "1"
     _config[ "kiosk" ][ "user" ] = username
@@ -468,7 +489,9 @@ def CLI( option ):
                 if mode == "1":
                     enable_from_cli()
                     exit( 0 )
-                check_user_from_cli( _config[ "kiosk" ].get( "user", "kiosk" ) )
+                if not check_user_from_cli( _config[ "kiosk" ].get( "user", "kiosk" ) ):
+                    kiosk_disabled()
+                    exit( 1 )
                 if mode == "2":
                     enable_from_cli_myc()
                     exit( 0 )

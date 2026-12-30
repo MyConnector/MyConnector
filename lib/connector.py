@@ -155,8 +155,7 @@ class XFreeRdp:
                 if password != False: #if there is password
                     os.system(command + STD_TO_LOG)
                     if enableLog and not check_global( "stealth_mode" ):
-                        signal.signal( signal.SIGCHLD, signal.SIG_IGN ) # without zombie
-                        Popen( [ MAINFOLDER + "/myconnector-check-xfreerdp-errors" ] )
+                        run_background( [ MAINFOLDER + "/myconnector-check-xfreerdp-errors" ] )
             else:
                 options.msg_error ( "%s FreeRDP (%s) %s!" % ( _("Version"),
                                     freerdpVersion, _("does not meet the minimum requirements") ), options.log.warning )
@@ -491,8 +490,7 @@ class X2goClient:
             if password != False: #if there is not password
                 os.system( command + STD_TO_LOG )
                 if enableLog and not check_global( "stealth_mode" ):
-                    signal.signal( signal.SIGCHLD, signal.SIG_IGN ) # without zombie
-                    Popen( [ MAINFOLDER + "/myconnector-check-x2go-errors" ] )
+                    run_background( [ MAINFOLDER + "/myconnector-check-x2go-errors" ] )
         else:
             options.msg_error ( _("The 'pyhoca-cli' client for X2GO is not installed!"), options.log.warning )
 

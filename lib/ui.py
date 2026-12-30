@@ -449,8 +449,7 @@ class Gui(Gtk.Application):
         self.initRecentMenu()
         if check_option( 'tray' ): self.trayDisplayed = self.initTray()
         if check_option( 'check_version' ):
-            signal.signal( signal.SIGCHLD, signal.SIG_IGN ) # without zombie
-            Popen( [ "%s/myconnector-check-version" % MAINFOLDER, VERSION ] )
+            run_background( [ "%s/myconnector-check-version" % MAINFOLDER, VERSION ] )
         try:
             from myconnector.kiosk import enabled
             self.menu_kiosk = self.builder.get_object("menu_file_kiosk")
@@ -1785,7 +1784,7 @@ class Gui(Gtk.Application):
             status = "%s \"%s\" %s..." %  ( _("The connection"), name, _("opens in a text editor") )
             options.log.info( status )
             try:
-                Popen( [ editor, "%s/%s" % ( WORKFOLDER, fileMyc ) ] )
+                run_background( [ editor, "%s/%s" % ( WORKFOLDER, fileMyc ) ] )
             except FileNotFoundError:
                 status = "%s - %s - %s!" % ( _("The text editor"), editor, _("not found") )
                 options.log.error( status )
@@ -1991,7 +1990,7 @@ class Gui(Gtk.Application):
     def onRecentFile( self, item ):
         """Opening a recent file (for connect) from menu"""
         filename = item.get_current_uri().replace( "file://", "" )
-        Popen( [ APP, filename ] )
+        run_background( [ APP, filename ] )
 
     def writeConnectionInRecent( self, name, protocol ):
         """Write the connection name to the recent connections file"""
@@ -2054,7 +2053,7 @@ class Gui(Gtk.Application):
             error = _("The same connection name is already in use!")
         elif new_name and ( new_name != old_name ):
             fileMyc = "%s/%s" % ( WORKFOLDER, table[ index ][ 4 ] )
-            Popen( ["sed", "-i", "s/^name.*/name = %s/g" % new_name, fileMyc ] )
+            run_background( ["sed", "-i", "s/^name.*/name = %s/g" % new_name, fileMyc ] )
             self.updateShortcuts( old_name, new_name )
             self.filterConnections.set_value( base_model_iter, 0, new_name )
             info = _("The connection was renamed")
@@ -2067,7 +2066,7 @@ class Gui(Gtk.Application):
 
     def onWikiOffline(self, *args):
         """Open local documentation"""
-        Popen( [ "xdg-open", LOCALDOCS ] )
+        run_background( [ "xdg-open", LOCALDOCS ] )
 
     def updateShortcuts( self, old_name, new_name ):
         """Update Autostart and Desktop Shortcuts if exist after rename connections"""
@@ -2075,7 +2074,7 @@ class Gui(Gtk.Application):
         cmd = [ "find", "%s" % os.path.expandvars(DESKFOLDER.strip('"')), AUTOSTARTFOLDER,
                 "-type", "f", "-name", "*.desktop",
                 "-exec", "sed", "-i", sed_expr, "{}", ";" ]
-        Popen( cmd )
+        run_background( cmd )
         self.infoDialog( "   %s   \n   %s   " % ( _("The shortcuts (if any) on the desktop and in the startup folder were also fixed."),
                          _("Don't forget to fix them yourself in other places!") ) )
 
