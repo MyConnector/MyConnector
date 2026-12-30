@@ -1644,7 +1644,10 @@ class Gui(Gtk.Application):
                 self.builder.get_object( "menu_popup_del"    ).set_sensitive( False )
             if check_global( "stealth_mode" ) and not ROOT:
                 self.builder.get_object( "menu_popup_text"   ).set_sensitive( False )
-            menu.popup(None, None, None, None, event.button, event.time)
+            if hasattr( menu, "popup_at_pointer" ):
+                menu.popup_at_pointer( event )
+            else:
+                menu.popup(None, None, None, None, event.button, event.time)
 
     def onPopupEdit(self, treeView):
         """Изменение выбранного подключения"""
