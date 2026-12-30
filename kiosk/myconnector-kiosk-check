@@ -16,7 +16,7 @@ done
 
 # Checking avaiable window manager
 WM=""
-for i in marco /usr/lib/kf5/bin/kwin_x11 openbox awesome; do
+for i in marco /usr/bin/kwin_x11 /usr/lib/kf5/bin/kwin_x11 openbox awesome; do
     which $i > /dev/null 2>&1
     if [ "$?" -eq 0 ]; then
         WM=$i
