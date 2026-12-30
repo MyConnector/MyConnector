@@ -137,9 +137,9 @@ try:
     DOWNFOLDER = _dirs["XDG_DOWNLOAD_DIR"]
     DOCSFOLDER = _dirs["XDG_DOCUMENTS_DIR"]
 except FileNotFoundError:
-    DESKFOLDER = HOMEFOLDER + "Desktop"
-    DOWNFOLDER = HOMEFOLDER + "Downloads"
-    DOCSFOLDER = HOMEFOLDER + "Documents"
+    DESKFOLDER = HOMEFOLDER + "/Desktop"
+    DOWNFOLDER = HOMEFOLDER + "/Downloads"
+    DOCSFOLDER = HOMEFOLDER + "/Documents"
 
 #Ниже указаны параметры, зависящие от ОС
 try:
